@@ -11,13 +11,8 @@ include(FetchContent)
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
 
-FetchContent_Declare(
-        spdlog
-        GIT_REPOSITORY https://github.com/gabime/spdlog.git
-        GIT_TAG        v1.15.0
-)
-
-FetchContent_MakeAvailable(spdlog)
+find_package(spdlog REQUIRED)
+find_package(fmt REQUIRED)
 
 add_dependencies(BlockTypeSupportsBasicCommunicationSupport spdlog::spdlog)
 target_link_libraries(BlockTypeSupportsBasicCommunicationSupport PRIVATE spdlog::spdlog)
@@ -30,9 +25,9 @@ find_package(yaml-cpp REQUIRED)
 find_package(PkgConfig)
 pkg_check_modules(open62541 REQUIRED open62541)
 
-set_target_properties(BlockTypeSupportsBasicCommunicationSupport PROPERTIES
-    BUILD_RPATH "/usr/local/lib64"
-    INSTALL_RPATH "/usr/local/lib64"
+target_include_directories(BlockTypeSupportsBasicCommunicationSupport
+    PRIVATE
+        ${OPEN62541_INCLUDE_DIRS}
 )
 
 FetchContent_Declare(
@@ -43,7 +38,7 @@ FetchContent_Declare(
 FetchContent_MakeAvailable(nlohmann_json)
 
 target_link_libraries(BlockTypeSupportsBasicCommunicationSupport PRIVATE nlohmann_json::nlohmann_json)
-target_link_libraries(BlockTypeSupportsBasicCommunicationSupport PRIVATE /usr/local/lib64/libopen62541.a)
+target_link_libraries(BlockTypeSupportsBasicCommunicationSupport PRIVATE ${OPEN62541_LIBRARIES})
 target_link_libraries(BlockTypeSupportsBasicCommunicationSupport PRIVATE PySysLinkBase::PySysLinkBase)
 target_link_libraries(BlockTypeSupportsBasicCommunicationSupport PRIVATE yaml-cpp)
 
