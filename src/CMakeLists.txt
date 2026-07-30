@@ -18,6 +18,13 @@ add_dependencies(BlockTypeSupportsBasicCommunicationSupport spdlog::spdlog)
 target_link_libraries(BlockTypeSupportsBasicCommunicationSupport PRIVATE spdlog::spdlog)
 
 
+find_package(Eigen3 REQUIRED NO_MODULE)
+
+target_link_libraries(
+    BlockTypeSupportsBasicCommunicationSupport
+    PRIVATE Eigen3::Eigen
+)
+
 set(YAML_CPP_STATIC_LIBS TRUE)
 find_package(yaml-cpp REQUIRED)
 
