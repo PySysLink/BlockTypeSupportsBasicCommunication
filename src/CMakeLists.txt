@@ -28,11 +28,20 @@ find_package(Eigen3 REQUIRED NO_MODULE)
 
 
 find_package(PkgConfig)
-pkg_check_modules(open62541 REQUIRED open62541)
+pkg_check_modules(OPEN62541 REQUIRED open62541)
 
-target_include_directories(BlockTypeSupportsBasicCommunicationSupport
-    PRIVATE
-        ${OPEN62541_INCLUDE_DIRS}
+find_path(
+    OPEN62541_INCLUDE_DIR
+    NAMES open62541/server.h
+    PATHS /usr/local/include /usr/include
+    REQUIRED
+)
+
+find_library(
+    OPEN62541_STATIC_LIBRARY
+    NAMES open62541
+    PATHS /usr/local/lib64 /usr/local/lib /usr/lib64 /usr/lib
+    REQUIRED
 )
 
 FetchContent_Declare(
@@ -42,6 +51,8 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(nlohmann_json)
 
+target_include_directories(BlockTypeSupportsBasicCommunicationSupport PRIVATE ${OPEN62541_INCLUDE_DIR})
+
 target_link_libraries(BlockTypeSupportsBasicCommunicationSupport
     PRIVATE
         PySysLinkBase::PySysLinkBase
@@ -50,8 +61,24 @@ target_link_libraries(BlockTypeSupportsBasicCommunicationSupport
         fmt::fmt
         Eigen3::Eigen
         nlohmann_json::nlohmann_json
-        ${OPEN62541_LIBRARIES}
+        ${OPEN62541_STATIC_LIBRARY}
 )
+
+# -------------------------------------------------------------------
+# Filesystem
+# -------------------------------------------------------------------
+
+# only if GCC version is 8 or lower, we need to link with stdc++fs for filesystem support
+
+IF (CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
+    EXECUTE_PROCESS(
+        COMMAND ${CMAKE_CXX_COMPILER} -dumpversion
+        OUTPUT_VARIABLE GCC_VERSION
+    )
+    if (GCC_VERSION VERSION_LESS 9)
+        target_link_libraries(BlockTypeSupportsBasicCommunicationSupport PRIVATE stdc++fs)
+    endif()
+endif()
 
 # Include directories for header files
 target_include_directories(BlockTypeSupportsBasicCommunicationSupport PUBLIC ${PySysLinkBase_INCLUDE_DIRS})
