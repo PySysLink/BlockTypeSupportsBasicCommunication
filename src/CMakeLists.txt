@@ -12,21 +12,19 @@ set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 
 
 find_package(spdlog REQUIRED)
-find_package(fmt REQUIRED)
+find_package(yaml-cpp REQUIRED)
 
-add_dependencies(BlockTypeSupportsBasicCommunicationSupport spdlog::spdlog)
-target_link_libraries(BlockTypeSupportsBasicCommunicationSupport PRIVATE spdlog::spdlog)
+add_library(yaml-cpp-static STATIC IMPORTED)
+
+set_target_properties(yaml-cpp-static PROPERTIES
+    IMPORTED_LOCATION "/usr/lib64/libyaml-cpp.a"
+    INTERFACE_INCLUDE_DIRECTORIES "/usr/include"
+)
+
+find_package(fmt REQUIRED)
 
 
 find_package(Eigen3 REQUIRED NO_MODULE)
-
-target_link_libraries(
-    BlockTypeSupportsBasicCommunicationSupport
-    PRIVATE Eigen3::Eigen
-)
-
-set(YAML_CPP_STATIC_LIBS TRUE)
-find_package(yaml-cpp REQUIRED)
 
 
 find_package(PkgConfig)
@@ -44,10 +42,16 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(nlohmann_json)
 
-target_link_libraries(BlockTypeSupportsBasicCommunicationSupport PRIVATE nlohmann_json::nlohmann_json)
-target_link_libraries(BlockTypeSupportsBasicCommunicationSupport PRIVATE ${OPEN62541_LIBRARIES})
-target_link_libraries(BlockTypeSupportsBasicCommunicationSupport PRIVATE PySysLinkBase::PySysLinkBase)
-target_link_libraries(BlockTypeSupportsBasicCommunicationSupport PRIVATE yaml-cpp)
+target_link_libraries(BlockTypeSupportsBasicCommunicationSupport
+    PRIVATE
+        PySysLinkBase::PySysLinkBase
+        yaml-cpp-static
+        spdlog::spdlog_header_only
+        fmt::fmt
+        Eigen3::Eigen
+        nlohmann_json::nlohmann_json
+        ${OPEN62541_LIBRARIES}
+)
 
 # Include directories for header files
 target_include_directories(BlockTypeSupportsBasicCommunicationSupport PUBLIC ${PySysLinkBase_INCLUDE_DIRS})
@@ -65,4 +69,10 @@ target_include_directories(BlockTypeSupportsBasicCommunicationSupport
     PUBLIC
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>  # Include path for the build tree
         $<INSTALL_INTERFACE:include>                   # Include path for the installed tree
+)
+
+
+target_link_options(BlockTypeSupportsBasicCommunicationSupport PRIVATE
+    -static-libstdc++
+    -static-libgcc
 )
