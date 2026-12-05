@@ -12,10 +12,12 @@ blockLibraries:
         configurationValues:
           - name: VariableListFile
             defaultValue: None
-            type: string
+            type: file
           - name: OPCUAServerPort
             defaultValue: 4840
             type: int
+            min: 1
+            max: 65535
         inputPortNumber: 0
         outputPortNumber: 1
       - name: ReadValue
@@ -25,7 +27,12 @@ blockLibraries:
             type: string
           - name: VariableType
             defaultValue: Double
-            type: string
+            type: enum
+            options:
+              - Double
+              - Int
+              - Bool
+              - String
         inputPortNumber: 1
         outputPortNumber: 1
       - name: WriteValue
@@ -35,7 +42,12 @@ blockLibraries:
             type: string
           - name: VariableType
             defaultValue: Double
-            type: string
+            type: enum
+            options:
+              - Double
+              - Int
+              - Bool
+              - String
         inputPortNumber: 2
         outputPortNumber: 0
           
