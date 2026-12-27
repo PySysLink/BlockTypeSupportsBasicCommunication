@@ -9,7 +9,7 @@
 #include <string>
 #include <map>
 #include <stdexcept>
-#include "spdlog/spdlog.h"
+#include <PySysLinkBase/Logging.h>
 
 #include "OPCUAServerSimulationBlock.h"
 #include "ReadValueSimulationBlock.h"
@@ -34,7 +34,7 @@ public:
         std::string blockClass = PySysLinkBase::ConfigurationValueManager::TryGetConfigurationValue<std::string>("BlockClass", blockConfiguration);
 
 
-        spdlog::debug("Creating BasicCommunication block with block class {}", blockClass);
+        PSL_LOG_DEBUG("plugin/communication", "Creating BasicCommunication block with block class {}", blockClass);
 
         if (blockClass == "BasicBlocksCommunication/OPCUAServer")
         {

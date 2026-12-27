@@ -8,7 +8,7 @@
 #include <PySysLinkBase/PortsAndSignalValues/OutputPort.h>
 #include <PySysLinkBase/SampleTime.h>
 #include <PySysLinkBase/ConfigurationValue.h>
-#include <spdlog/spdlog.h>
+#include <PySysLinkBase/Logging.h>
 
 #include "JsonParser.h"
 #include "OPCUAServerChannel.h"
@@ -30,7 +30,7 @@ namespace BlockTypeSupports::BasicCommunicationSupport
                 if (fileName == "None")
                 {
                     variableDefinitions = std::vector<VariableDefinition>{};
-                    spdlog::warn("No variable list file specified for OPC UA Server block. No variables will be created.");
+                    PSL_LOG_WARN("plugin/communication", "No variable list file specified for OPC UA Server block. No variables will be created.");
                 }
                 else {
                     variableDefinitions = parseVariableListFile(fileName);

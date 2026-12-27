@@ -8,7 +8,7 @@
 #include <PySysLinkBase/PortsAndSignalValues/OutputPort.h>
 #include <PySysLinkBase/SampleTime.h>
 #include <PySysLinkBase/ConfigurationValue.h>
-#include <spdlog/spdlog.h>
+#include <PySysLinkBase/Logging.h>
 
 #include "ICommunicationChannel.h"
 
@@ -66,7 +66,7 @@ namespace BlockTypeSupports::BasicCommunicationSupport
                 std::shared_ptr<ICommunicationChannel> channel = channelSignalValue->GetPayload();
                 if (channel == nullptr)
                 {
-                    spdlog::error("Failed to cast input signal value to ICommunicationChannel. Check if the input is correctly connected to a communication channel output.");
+                    PSL_LOG_ERROR("plugin/communication", "Failed to cast input signal value to ICommunicationChannel. Check if the input is correctly connected to a communication channel output.");
                     return this->outputPorts;
                 }
 
@@ -80,7 +80,7 @@ namespace BlockTypeSupports::BasicCommunicationSupport
                 }
                 catch (const std::exception& e)
                 {
-                    spdlog::error("Error while reading variable '{}' from communication channel: {}", variableName, e.what());
+                    PSL_LOG_ERROR("plugin/communication", "Error while reading variable '{}' from communication channel: {}", variableName, e.what());
                 }
                 
                 return this->outputPorts;
