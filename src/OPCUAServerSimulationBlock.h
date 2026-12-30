@@ -30,7 +30,7 @@ namespace BlockTypeSupports::BasicCommunicationSupport
                 if (fileName == "None")
                 {
                     variableDefinitions = std::vector<VariableDefinition>{};
-                    PSL_LOG_WARN("plugin/communication", "No variable list file specified for OPC UA Server block. No variables will be created.");
+                    PSL_LOG_WARN("plugin/communication", "No variable list file specified for block {}. No variables will be created.", this->GetDescription());
                 }
                 else {
                     variableDefinitions = parseVariableListFile(fileName);

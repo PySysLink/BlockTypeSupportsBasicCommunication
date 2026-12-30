@@ -66,7 +66,7 @@ namespace BlockTypeSupports::BasicCommunicationSupport
                 std::shared_ptr<ICommunicationChannel> channel = channelSignalValue->GetPayload();
                 if (channel == nullptr)
                 {
-                    PSL_LOG_ERROR("plugin/communication", "Failed to cast input signal value to ICommunicationChannel. Check if the input is correctly connected to a communication channel output.");
+                    PSL_LOG_ERROR("plugin/communication", "Block {} failed to cast its input signal value to ICommunicationChannel. Check if the input is correctly connected to a communication channel output.", this->GetDescription());
                     return this->outputPorts;
                 }
 
@@ -80,7 +80,7 @@ namespace BlockTypeSupports::BasicCommunicationSupport
                 }
                 catch (const std::exception& e)
                 {
-                    PSL_LOG_ERROR("plugin/communication", "Error while reading variable '{}' from communication channel: {}", variableName, e.what());
+                    PSL_LOG_ERROR("plugin/communication", "Error in block {} while reading variable '{}' from communication channel: {}", this->GetDescription(), variableName, e.what());
                 }
                 
                 return this->outputPorts;
